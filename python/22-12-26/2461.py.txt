@@ -1,0 +1,16 @@
+class Solution(object):
+    def maximumSubarraySum(self, nums, k):
+        p={}
+        s=m=i=0
+        for j in range(len(nums)):
+            s+=nums[j]
+            p[nums[j]]=p.get(nums[j],0)+1
+            if j-i+1>k:
+                s-=nums[i]
+                p[nums[i]]-=1
+                if p[nums[i]]==0:
+                    p.pop(nums[i])
+                i+=1
+            if j-i+1==k and len(p)==k:
+                m=max(m,s)
+        return m
