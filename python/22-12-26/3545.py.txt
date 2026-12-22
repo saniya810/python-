@@ -1,0 +1,18 @@
+class Solution:
+    def minDeletion(self, s: str, k: int) -> int:
+        d = {}
+
+        for i in s:
+            d[i] = d.get(i, 0) + 1
+
+        if len(d) <= k:
+            return 0
+
+        l = sorted(d.values())
+        n = len(d) - k
+        c = 0
+
+        for i in range(n):
+            c += l[i]
+
+        return c
