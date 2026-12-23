@@ -1,0 +1,8 @@
+class Solution:
+    def isPowerOfTwo(self, n: int) -> bool:
+        if n<=0:
+            return False
+        for x in range(0,32):
+            if n==2**x:
+                return True
+        return False
